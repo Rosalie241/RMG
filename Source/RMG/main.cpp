@@ -16,6 +16,7 @@
 
 #include <iostream>
 #include <cstdlib>
+#include <clocale> 
 
 #ifdef _WIN32
 #include <Windows.h>
@@ -180,6 +181,12 @@ int main(int argc, char **argv)
 #endif
 
     QApplication app(argc, argv);
+    
+    // QApplication sets the C library's locale to the user's locale,
+    // mupen64plus-core reads and writes floats in mupen64plus.cfg using it,
+    // so with a decimal comma (i.e German) it misreads the config version
+    // and copies SaveStatePath into SaveSRAMPath on every start (#535)
+    setlocale(LC_NUMERIC, "C");
 
     UserInterface::MainWindow window;
 
