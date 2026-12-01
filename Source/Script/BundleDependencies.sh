@@ -40,8 +40,8 @@ windeployqt6 --exclude-plugins qpdf,qwebp,qgif,qtga,qtuiotouchplugin,qglib,qtiff
 				--no-translations "$exe"
 
 # needed by Qt at runtime
-cp "$path/libcrypto-3-x64.dll" "$bin_dir/"
-cp "$path/libssl-3-x64.dll"    "$bin_dir/"
+cp "$path/libcrypto-4-x64.dll" "$bin_dir/"
+cp "$path/libssl-4-x64.dll"    "$bin_dir/"
 cp "$path/libjpeg-8.dll"       "$bin_dir/"
 
 # remove *.a files
