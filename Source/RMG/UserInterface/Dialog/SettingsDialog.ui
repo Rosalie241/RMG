@@ -736,6 +736,24 @@
                     </layout>
                    </item>
                    <item>
+	                <layout class="QHBoxLayout" name="horizontalLayout_69">
+		                <item>
+			                <widget class="QLabel" name="label_66">
+				                <property name="text">
+					                <string>Recent ROMs</string>
+				                </property>
+			                </widget>
+		                </item>
+		                <item>
+			                <widget class="KeybindButton" name="recentRomKeyButton">
+				                <property name="text">
+					                <string/>
+				                </property>
+			                </widget>
+		                </item>
+	                </layout>
+                   </item>
+                   <item>
                     <layout class="QHBoxLayout" name="horizontalLayout_70">
                      <item>
                       <widget class="QLabel" name="label_67">

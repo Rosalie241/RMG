@@ -84,8 +84,20 @@
      <addaction name="actionSpeed275"/>
      <addaction name="actionSpeed300"/>
     </widget>
+	<widget class="QMenu" name="menuRecentRoms">
+	<property name="enabled">
+		<bool>true</bool>
+	</property>
+	<property name="title">
+		<string>Start Recent ROM</string>
+	</property>
+	<property name="icon">
+		<iconset theme="file-line"/>
+	</property>
+	</widget>
     <addaction name="action_System_StartRom"/>
     <addaction name="action_System_OpenCombo"/>
+    <addaction name="menuRecentRoms"/>
     <addaction name="separator"/>
     <addaction name="action_System_Shutdown"/>
     <addaction name="menuReset"/>
@@ -210,6 +222,14 @@
     <string>&amp;Start ROM</string>
    </property>
   </action>
+<action name="action_System_RecentRom">
+	<property name="icon">
+		<iconset theme="file-line"/>
+	</property>
+	<property name="text">
+		<string>&amp;Recent ROM</string>
+	</property>
+</action>
   <action name="action_System_OpenCombo">
    <property name="icon">
     <iconset theme="file-line"/>
