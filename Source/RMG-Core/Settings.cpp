@@ -164,6 +164,10 @@ static l_Setting get_setting(SettingsID settingId)
         setting = {SETTING_SECTION_GUI, "Version", CoreGetVersion()};
         break;
 
+    case SettingsID::GUI_RecentRomFiles:
+        setting = {SETTING_SECTION_GUI, "RecentRomFiles", std::string("") };
+        break;
+
     case SettingsID::Netplay_Nickname:
         setting = {SETTING_SECTION_NETPLAY, "Nickname", std::string("NetplayUser")};
         break;
