@@ -1010,7 +1010,7 @@ void MainWindow::removeActions(void)
 }
 void MainWindow::addRecentRom(const QString& romFile)
 {
-    if (romFile.isEmpty())
+    if (CoreSettingsGetBoolValue(SettingsID::GUI_FreezeRecentRomFiles) || romFile.isEmpty())
     {
         return;
     }
@@ -1128,6 +1128,27 @@ void MainWindow::refreshRecentRomMenu(void)
                 std::vector<std::string>());
 
             this->refreshRecentRomMenu();
+        });
+
+    QAction* freezeAction =
+        this->menuRecentRoms->addAction(
+            "Freeze Recent ROMs");
+
+    freezeAction->setCheckable(true);
+
+    freezeAction->setChecked(
+        CoreSettingsGetBoolValue(
+            SettingsID::GUI_FreezeRecentRomFiles));
+
+    connect(
+        freezeAction,
+        &QAction::toggled,
+        this,
+        [](bool checked)
+        {
+            CoreSettingsSetValue(
+                SettingsID::GUI_FreezeRecentRomFiles,
+                checked);
         });
 }
 

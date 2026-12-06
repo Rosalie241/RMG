@@ -168,6 +168,10 @@ static l_Setting get_setting(SettingsID settingId)
         setting = {SETTING_SECTION_GUI, "RecentRomFiles", std::string("") };
         break;
 
+    case SettingsID::GUI_FreezeRecentRomFiles:
+        setting = {SETTING_SECTION_GUI,  "FreezeRecentRomList",  false };
+        break;
+
     case SettingsID::Netplay_Nickname:
         setting = {SETTING_SECTION_NETPLAY, "Nickname", std::string("NetplayUser")};
         break;

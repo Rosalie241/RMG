@@ -92,7 +92,7 @@
 		<string>Start Recent ROM</string>
 	</property>
 	<property name="icon">
-		<iconset theme="file-line"/>
+		<iconset theme="refresh-line"/>
 	</property>
 	</widget>
     <addaction name="action_System_StartRom"/>

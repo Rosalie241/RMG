@@ -44,6 +44,7 @@ enum class SettingsID
 
     // Recent ROM Settings
     GUI_RecentRomFiles,
+    GUI_FreezeRecentRomFiles,
 
     // Netplay Settings
     Netplay_Nickname,
