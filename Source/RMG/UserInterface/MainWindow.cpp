@@ -1019,16 +1019,9 @@ void MainWindow::addRecentRom(const QString& romFile)
 
     std::string romPath = romFile.toStdString();
 
-    recentRoms.erase(
-        std::remove(
-            recentRoms.begin(),
-            recentRoms.end(),
-            romPath),
-        recentRoms.end());
+    recentRoms.erase(std::remove(recentRoms.begin(), recentRoms.end(), romPath), recentRoms.end());
 
-    recentRoms.insert(
-        recentRoms.begin(),
-        romPath);
+    recentRoms.insert(recentRoms.begin(), romPath);
 
     constexpr size_t MaxRecentRoms = 10;
 
@@ -1047,22 +1040,13 @@ void MainWindow::removeRecentRom(const QString& romFile)
         return;
     }
 
-    auto recentRoms =
-        CoreSettingsGetStringListValue(
-            SettingsID::GUI_RecentRomFiles);
+    auto recentRoms = CoreSettingsGetStringListValue(SettingsID::GUI_RecentRomFiles);
 
     std::string romPath = romFile.toStdString();
 
-    recentRoms.erase(
-        std::remove(
-            recentRoms.begin(),
-            recentRoms.end(),
-            romPath),
-        recentRoms.end());
+    recentRoms.erase(std::remove(recentRoms.begin(), recentRoms.end(), romPath), recentRoms.end());
 
-    CoreSettingsSetValue(
-        SettingsID::GUI_RecentRomFiles,
-        recentRoms);
+    CoreSettingsSetValue(SettingsID::GUI_RecentRomFiles, recentRoms);
 }
 
 void MainWindow::refreshRecentRomMenu(void)
