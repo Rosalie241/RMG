@@ -861,7 +861,7 @@ void MainWindow::updateActions(bool inEmulation, bool isPaused)
     this->action_System_GSButton->setShortcut(QKeySequence(keyBinding));
     keyBinding = QString::fromStdString(CoreSettingsGetStringValue(SettingsID::KeyBinding_Exit));
     this->action_System_Exit->setShortcut(QKeySequence(keyBinding));
-    
+
     // configure keybindings for speed factor
     QAction* speedActions[] =
     {
@@ -1015,13 +1015,10 @@ void MainWindow::addRecentRom(const QString& romFile)
         return;
     }
 
-    auto recentRoms =
-        CoreSettingsGetStringListValue(
-            SettingsID::GUI_RecentRomFiles);
+    auto recentRoms = CoreSettingsGetStringListValue(SettingsID::GUI_RecentRomFiles);
 
     std::string romPath = romFile.toStdString();
 
-    // Remove existing occurrence
     recentRoms.erase(
         std::remove(
             recentRoms.begin(),
@@ -1029,7 +1026,6 @@ void MainWindow::addRecentRom(const QString& romFile)
             romPath),
         recentRoms.end());
 
-    // Add newest ROM at top
     recentRoms.insert(
         recentRoms.begin(),
         romPath);
@@ -1041,9 +1037,7 @@ void MainWindow::addRecentRom(const QString& romFile)
         recentRoms.resize(MaxRecentRoms);
     }
 
-    CoreSettingsSetValue(
-        SettingsID::GUI_RecentRomFiles,
-        recentRoms);
+    CoreSettingsSetValue(SettingsID::GUI_RecentRomFiles, recentRoms);
 }
 
 void MainWindow::removeRecentRom(const QString& romFile)
@@ -1075,105 +1069,68 @@ void MainWindow::refreshRecentRomMenu(void)
 {
     this->menuRecentRoms->clear();
 
-    auto recentRoms =
-        CoreSettingsGetStringListValue(
-            SettingsID::GUI_RecentRomFiles);
+    auto recentRoms = CoreSettingsGetStringListValue(SettingsID::GUI_RecentRomFiles);
 
     if (recentRoms.empty())
     {
-        QAction* emptyAction =
-            this->menuRecentRoms->addAction(
-                "No recent ROMs");
-
+        QAction* emptyAction = this->menuRecentRoms->addAction("No recent ROMs");
         emptyAction->setEnabled(false);
         return;
     }
 
     for (const auto& rom : recentRoms)
     {
-        QString romPath =
-            QString::fromStdString(rom);
+        QString romPath = QString::fromStdString(rom);
+        QString displayName = QFileInfo(romPath).fileName();
+        QAction* action = this->menuRecentRoms->addAction(displayName);
 
-        QString displayName =
-            QFileInfo(romPath).fileName();
-
-        QAction* action =
-            this->menuRecentRoms->addAction(
-                displayName);
-
-        connect(
-            action,
-            &QAction::triggered,
-            this,
-            [this, romPath]()
-            {
-                this->launchRecentRom(romPath);
-            });
+        connect(action, &QAction::triggered, this,  [this, romPath]()
+        {
+            this->launchRecentRom(romPath);
+        });
     }
 
     this->menuRecentRoms->addSeparator();
 
-    QAction* clearAction =
-        this->menuRecentRoms->addAction(
-            "Clear Recent ROMs");
+    QAction* clearAction = this->menuRecentRoms->addAction("Clear Recent ROMs");
 
-    connect(
-        clearAction,
-        &QAction::triggered,
-        this,
-        [this]()
-        {
-            CoreSettingsSetValue(
-                SettingsID::GUI_RecentRomFiles,
-                std::vector<std::string>());
+    connect(clearAction, &QAction::triggered, this, [this]()
+    {
+        CoreSettingsSetValue(
+            SettingsID::GUI_RecentRomFiles,
+            std::vector<std::string>());
 
-            this->refreshRecentRomMenu();
-        });
+        this->refreshRecentRomMenu();
+    });
 
-    QAction* freezeAction =
-        this->menuRecentRoms->addAction(
-            "Freeze Recent ROMs");
+    QAction* freezeAction = this->menuRecentRoms->addAction("Freeze Recent ROMs");
 
     freezeAction->setCheckable(true);
 
-    freezeAction->setChecked(
-        CoreSettingsGetBoolValue(
-            SettingsID::GUI_FreezeRecentRomFiles));
+    freezeAction->setChecked(CoreSettingsGetBoolValue(SettingsID::GUI_FreezeRecentRomFiles));
 
-    connect(
-        freezeAction,
-        &QAction::toggled,
-        this,
-        [](bool checked)
-        {
-            CoreSettingsSetValue(
-                SettingsID::GUI_FreezeRecentRomFiles,
-                checked);
-        });
+    connect(freezeAction, &QAction::toggled, this, [](bool checked)
+    {
+        CoreSettingsSetValue(
+            SettingsID::GUI_FreezeRecentRomFiles,
+            checked);
+    });
 }
 
 void MainWindow::launchRecentRom(const QString& romFile)
 {
     if (!QFile::exists(romFile))
     {
-        QMessageBox::warning(
-            this,
-            "ROM Not Found",
-            QString(
-                "The ROM file '%1' could not be found and "
-                "will be removed from the recent ROM list.")
+        QMessageBox::warning(this, "ROM Not Found",
+            QString("The ROM file '%1' could not be found and will be removed from the recent ROM list.")
             .arg(QFileInfo(romFile).fileName()));
-
         this->removeRecentRom(romFile);
         this->refreshRecentRomMenu();
 
         return;
     }
-
-    // Move selected ROM to top of recent list
     this->addRecentRom(romFile);
     this->refreshRecentRomMenu();
-
     this->launchEmulationThread(romFile);
 }
 
