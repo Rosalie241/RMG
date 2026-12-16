@@ -42,6 +42,10 @@ enum class SettingsID
     GUI_ConfirmExitWhileInGame,
     GUI_Version,
 
+    // Recent ROM Settings
+    GUI_RecentRomFiles,
+    GUI_FreezeRecentRomFiles,
+
     // Netplay Settings
     Netplay_Nickname,
     Netplay_ServerJsonUrl,
