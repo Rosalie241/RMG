@@ -198,6 +198,9 @@ static bool parse_cheat(const std::vector<std::string>& lines, int startIndex, C
     {
         line = lines[i];
 
+        // a line break in the name, author or note would break the cheat file
+        std::replace_if(line.begin(), line.end(), [](char c) { return c == '\r' || c == '\n'; }, ' ');
+
         // Parse metadata
         // $Cheat Name
         // Author=Cheat Author
@@ -218,6 +221,16 @@ static bool parse_cheat(const std::vector<std::string>& lines, int startIndex, C
         {
             line.erase(0, 5);
             cheat.Note = line;
+            continue;
+        }
+
+        // <=v0.9.1 wrote those line breaks, so a line before the first
+        // code that can't be a code itself belongs to the name or note
+        if (cheat.CheatCodes.empty() &&
+            (line.size() < 8 || line.find_first_not_of("0123456789ABCDEFabcdef?: ") != std::string::npos))
+        {
+            std::string& text = cheat.Name.empty() ? cheat.Name : cheat.Note;
+            text += (text.empty() ? "" : " ") + line;
             continue;
         }
 
@@ -322,7 +335,15 @@ static bool parse_cheat(const std::vector<std::string>& lines, int startIndex, C
         }
     }
 
-    return !cheat.Name.empty() && !cheat.CheatCodes.empty();
+    if (cheat.Name.empty() || cheat.CheatCodes.empty())
+    {
+        error = "parse_cheat Failed: ";
+        error += "no cheat name or code found!";
+        CoreSetError(error);
+        return false;
+    }
+
+    return true;
 }
 
 static bool parse_cheat_file(const std::vector<std::string>& lines, CoreCheatFile& cheatFile)
