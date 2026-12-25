@@ -322,7 +322,23 @@ static bool parse_cheat(const std::vector<std::string>& lines, int startIndex, C
         }
     }
 
-    return !cheat.Name.empty() && !cheat.CheatCodes.empty();
+    if (cheat.Name.empty())
+    {
+        error = "parse_cheat Failed: ";
+        error += "no name found!";
+        CoreSetError(error);
+        return false;
+    }
+
+    if (cheat.CheatCodes.empty())
+    {
+        error = "parse_cheat Failed: ";
+        error += "no codes found!";
+        CoreSetError(error);
+        return false;
+    }
+
+    return true;
 }
 
 static bool parse_cheat_file(const std::vector<std::string>& lines, CoreCheatFile& cheatFile)
