@@ -104,6 +104,13 @@ bool AddCheatDialog::validate(void)
         }
     }
 
+    // notes cannot contain newlines
+    QString notes = this->notesTextEdit->toPlainText();
+    if (notes.contains('\r') || notes.contains('\n'))
+    {
+        return false;
+    }
+
     documentLines = this->getLines(this->codeTextEdit->document());
 
     // ensure code lines aren't empty
@@ -352,3 +359,9 @@ void AddCheatDialog::on_optionsTextEdit_textChanged(void)
 {
     this->validateOkButton();
 }
+
+void AddCheatDialog::on_notesTextEdit_textChanged(void)
+{
+    this->validateOkButton();
+}
+

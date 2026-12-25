@@ -52,6 +52,7 @@ class AddCheatDialog : public QDialog, private Ui::AddCheatDialog
     void on_nameLineEdit_textChanged(void);
     void on_codeTextEdit_textChanged(void);
     void on_optionsTextEdit_textChanged(void);
+    void on_notesTextEdit_textChanged(void);
 };
 } // namespace Dialog
 } // namespace UserInterface
