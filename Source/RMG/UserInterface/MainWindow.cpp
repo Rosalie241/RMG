@@ -814,6 +814,7 @@ void MainWindow::updateActions(bool inEmulation, bool isPaused)
     keyBinding = QString::fromStdString(CoreSettingsGetStringValue(SettingsID::KeyBinding_StartROM));
     this->action_System_StartRom->setShortcut(QKeySequence(keyBinding));
     this->action_System_StartRom->setEnabled(!inEmulation);
+    this->menuRecentRoms->setEnabled(!inEmulation);
     keyBinding = QString::fromStdString(CoreSettingsGetStringValue(SettingsID::KeyBinding_StartCombo));
     this->action_System_OpenCombo->setShortcut(QKeySequence(keyBinding));
     this->action_System_OpenCombo->setEnabled(!inEmulation);
@@ -1006,6 +1007,99 @@ void MainWindow::removeActions(void)
     }
 
     this->ui_AddedActions = false;
+}
+
+void MainWindow::addRecentRom(QString file)
+{
+    if (CoreSettingsGetBoolValue(SettingsID::GUI_FreezeRecentRomFiles) || file.isEmpty())
+    {
+        return;
+    }
+
+    std::vector<std::string> recentRoms = CoreSettingsGetStringListValue(SettingsID::GUI_RecentRomFiles);
+    std::string filePathStr = file.toStdString();
+
+    recentRoms.erase(std::remove(recentRoms.begin(), recentRoms.end(), filePathStr), recentRoms.end());
+    recentRoms.insert(recentRoms.begin(), filePathStr);
+    while (recentRoms.size() > 10)
+    {
+        recentRoms.pop_back();
+    }
+
+    CoreSettingsSetValue(SettingsID::GUI_RecentRomFiles, recentRoms);
+}
+
+void MainWindow::removeRecentRom(QString file)
+{
+    if (file.isEmpty())
+    {
+        return;
+    }
+
+    std::vector<std::string> recentRoms = CoreSettingsGetStringListValue(SettingsID::GUI_RecentRomFiles);
+    std::string filePathStr = file.toStdString();
+
+    recentRoms.erase(std::remove(recentRoms.begin(), recentRoms.end(), filePathStr), recentRoms.end());
+
+    CoreSettingsSetValue(SettingsID::GUI_RecentRomFiles, recentRoms);
+}
+
+void MainWindow::refreshRecentRomMenu(void)
+{
+    this->menuRecentRoms->clear();
+
+    std::vector<std::string> recentRoms = CoreSettingsGetStringListValue(SettingsID::GUI_RecentRomFiles);
+    if (recentRoms.empty())
+    {
+        QAction* emptyAction = this->menuRecentRoms->addAction("No recent ROMs");
+        emptyAction->setEnabled(false);
+        return;
+    }
+
+    for (const auto& rom : recentRoms)
+    {
+        QString romStr = QString::fromStdString(rom);
+        QString displayName = QFileInfo(romStr).fileName();
+        QAction* action = this->menuRecentRoms->addAction(displayName);
+        connect(action, &QAction::triggered, this,  [this, romStr]()
+        {
+            this->launchRecentRom(romStr);
+        });
+    }
+
+    this->menuRecentRoms->addSeparator();
+
+    QAction* clearAction = this->menuRecentRoms->addAction("Clear Recent ROMs");
+    connect(clearAction, &QAction::triggered, this, [this]()
+    {
+        CoreSettingsSetValue(SettingsID::GUI_RecentRomFiles, std::vector<std::string>());
+        this->refreshRecentRomMenu();
+    });
+
+    QAction* freezeAction = this->menuRecentRoms->addAction("Freeze Recent ROMs");
+    freezeAction->setCheckable(true);
+    freezeAction->setChecked(CoreSettingsGetBoolValue(SettingsID::GUI_FreezeRecentRomFiles));
+    connect(freezeAction, &QAction::toggled, this, [](bool checked)
+    {
+        CoreSettingsSetValue(SettingsID::GUI_FreezeRecentRomFiles, checked);
+    });
+}
+
+void MainWindow::launchRecentRom(QString file)
+{
+    if (!QFile::exists(file))
+    {
+        QMessageBox::warning(this, "ROM Not Found",
+            QString("The ROM file \"%1\" could not be found and will be removed from the recent ROM list.")
+            .arg(QFileInfo(file).fileName()));
+        this->removeRecentRom(file);
+        this->refreshRecentRomMenu();
+        return;
+    }
+
+    this->addRecentRom(file);
+    this->refreshRecentRomMenu();
+    this->launchEmulationThread(file);
 }
 
 QString MainWindow::getSaveStateSlotDateTimeText(QAction* action)
@@ -1219,7 +1313,8 @@ void MainWindow::configureActions(void)
     }
 
     // configure grid view options actions
-    this->action_View_UniformSize->setChecked(CoreSettingsGetBoolValue(SettingsID::RomBrowser_GridViewUniformItemSizes));
+    this->action_View_UniformSize->setChecked(CoreSettingsGetBoolValue(SettingsID::RomBrowser_GridViewUniformItemSizes));    
+    this->refreshRecentRomMenu();
 }
 
 void MainWindow::connectActionSignals(void)
@@ -1639,6 +1734,8 @@ void MainWindow::on_Action_System_OpenRom(void)
         this->ui_NoSwitchToRomBrowser = true;
     }
 
+    this->addRecentRom(romFile);
+    this->refreshRecentRomMenu();
     this->launchEmulationThread(romFile);
 }
 
