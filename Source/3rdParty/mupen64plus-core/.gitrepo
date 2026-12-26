@@ -6,7 +6,7 @@
 [subrepo]
 	remote = git@github.com:mupen64plus/mupen64plus-core.git
 	branch = master
-	commit = f215da56a150683005813e6795ed473a4d45bf2f
-	parent = b92843fe0f98d0698a24a64447a12f5bea6c9643
+	commit = eb403312affbf1e17ad3338367e9a998b2dc90a0
+	parent = 7e2ab1855565b177c4ded479728aa84db28cc0ea
 	method = merge
 	cmdver = 0.4.9
