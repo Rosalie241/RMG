@@ -102,43 +102,43 @@ struct CoreCheatFile
 #endif // CORE_INTERNAL
 
 // attempts to retrieve the cheats for the currently opened ROM
-bool CoreGetCurrentCheats(std::filesystem::path file, std::vector<CoreCheat>& cheats);
+bool CoreGetCurrentCheats(const std::filesystem::path& file, std::vector<CoreCheat>& cheats);
 
 // attempts to parse cheat from lines
 bool CoreParseCheat(const std::vector<std::string>& lines, CoreCheat& cheat);
 
 // attemps to convert the cheat into parsable code lines & option lines
-bool CoreGetCheatLines(CoreCheat cheat, std::vector<std::string>& codeLines, std::vector<std::string>& optionLines);
+bool CoreGetCheatLines(const CoreCheat& cheat, std::vector<std::string>& codeLines, std::vector<std::string>& optionLines);
 
 // attempts to add the cheat
-bool CoreAddCheat(std::filesystem::path file, CoreCheat cheat);
+bool CoreAddCheat(const std::filesystem::path& file, const CoreCheat& cheat);
 
 // attemps to update given cheat
-bool CoreUpdateCheat(std::filesystem::path file, CoreCheat oldCheat, CoreCheat newCheat);
+bool CoreUpdateCheat(const std::filesystem::path& file, const CoreCheat& oldCheat, const CoreCheat& newCheat);
 
 // returns whether you can remove the cheat
-bool CoreCanRemoveCheat(CoreCheat cheat);
+bool CoreCanRemoveCheat(const CoreCheat& cheat);
 
 // attempts to remove the given cheat
-bool CoreRemoveCheat(std::filesystem::path file, CoreCheat cheat);
+bool CoreRemoveCheat(const std::filesystem::path& file, const CoreCheat& cheat);
 
 // attempt to enable the cheat
-bool CoreEnableCheat(std::filesystem::path file, CoreCheat cheat, bool enabled);
+bool CoreEnableCheat(const std::filesystem::path& file, const CoreCheat& cheat, bool enabled);
 
 // returns whether cheat is enabled
-bool CoreIsCheatEnabled(std::filesystem::path file, CoreCheat cheat);
+bool CoreIsCheatEnabled(const std::filesystem::path& file, const CoreCheat& cheat);
 
 // returns whether an option has been set for the given cheat
-bool CoreHasCheatOptionSet(std::filesystem::path file, CoreCheat cheat);
+bool CoreHasCheatOptionSet(const std::filesystem::path& file, const CoreCheat& cheat);
 
 // attempts to set the cheat's option
-bool CoreSetCheatOption(std::filesystem::path file, CoreCheat cheat, CoreCheatOption option);
+bool CoreSetCheatOption(const std::filesystem::path& file, const CoreCheat& cheat, const CoreCheatOption& option);
 
 // attempts to retrieve the currently's set cheat's option
-bool CoreGetCheatOption(std::filesystem::path file, CoreCheat cheat, CoreCheatOption& option);
+bool CoreGetCheatOption(const std::filesystem::path& file, const CoreCheat& cheat, CoreCheatOption& option);
 
 // attempts to reset the cheat option
-bool CoreResetCheatOption(std::filesystem::path file, CoreCheat cheat);
+bool CoreResetCheatOption(const std::filesystem::path& file, const CoreCheat& cheat);
 
 // attempts to apply the enabled cheats to the currently opened ROM
 bool CoreApplyCheats(void);

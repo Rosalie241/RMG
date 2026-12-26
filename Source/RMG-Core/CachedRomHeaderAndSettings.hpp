@@ -28,15 +28,15 @@ bool CoreSaveRomHeaderAndSettingsCache(void);
 // returns whether retrieving the rom header & settings
 // for given filename succeeds, it also attempts to add
 // an entry if there's no cached entry found
-bool CoreGetCachedRomHeaderAndSettings(std::filesystem::path file, CoreRomType* type, CoreRomHeader* header, CoreRomSettings* defaultSettings, CoreRomSettings* settings);
+bool CoreGetCachedRomHeaderAndSettings(const std::filesystem::path& file, CoreRomType* type, CoreRomHeader* header, CoreRomSettings* defaultSettings, CoreRomSettings* settings);
 
 // returns whether updating the cached rom header & settings succeeds
-bool CoreUpdateCachedRomHeaderAndSettings(std::filesystem::path file, CoreRomType type, CoreRomHeader header, CoreRomSettings defaultSettings, CoreRomSettings settings);
+bool CoreUpdateCachedRomHeaderAndSettings(const std::filesystem::path& file, CoreRomType type, CoreRomHeader header, CoreRomSettings defaultSettings, CoreRomSettings settings);
 
 #ifdef CORE_INTERNAL
 // returns whether updating the cached rom header & settings
 // for given filename succeeds
-bool CoreUpdateCachedRomHeaderAndSettings(std::filesystem::path file);
+bool CoreUpdateCachedRomHeaderAndSettings(const std::filesystem::path& file);
 #endif // CORE_INTERNAL
 
 // returns whether clearing rom header & settings cache

@@ -28,7 +28,7 @@ typedef void*   CoreLibrarySymbol;
 
 // returns library handle for given filename,
 // return nullptr when invalid library
-CoreLibraryHandle CoreOpenLibrary(std::filesystem::path path);
+CoreLibraryHandle CoreOpenLibrary(const std::filesystem::path& path);
 
 // retrieves symbol handle for given library 
 // handle, returns nullptr when not found

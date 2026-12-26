@@ -41,19 +41,19 @@ bool CoreGetSaveStatePath(int slot, std::filesystem::path& path);
 
 // retrieves the file path for
 // the save state in the given slot
-bool CoreGetSaveStatePath(CoreRomHeader header, CoreRomSettings settings, int slot, std::filesystem::path& path);
+bool CoreGetSaveStatePath(const CoreRomHeader& header, const CoreRomSettings& settings, int slot, std::filesystem::path& path);
 
 
 // saves state
 bool CoreSaveState(void);
 
 // saves state to file
-bool CoreSaveState(std::filesystem::path file, CoreSaveStateType type = CoreSaveStateType::Mupen64Plus);
+bool CoreSaveState(const std::filesystem::path& file, CoreSaveStateType type = CoreSaveStateType::Mupen64Plus);
 
 // loads saved state
 bool CoreLoadSaveState(void);
 
 // loads saved state from file
-bool CoreLoadSaveState(std::filesystem::path file);
+bool CoreLoadSaveState(const std::filesystem::path& file);
 
 #endif // CORE_SAVESTATE_HPP

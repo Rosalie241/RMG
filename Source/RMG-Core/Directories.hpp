@@ -81,15 +81,15 @@ std::filesystem::path CoreGetSaveStateDirectory(void);
 std::filesystem::path CoreGetScreenshotDirectory(void);
 
 // changes the library path to the given path
-void CoreSetLibraryPathOverride(std::filesystem::path path);
+void CoreSetLibraryPathOverride(const std::filesystem::path& path);
 
 // changes the core path to the given path
-void CoreSetCorePathOverride(std::filesystem::path path);
+void CoreSetCorePathOverride(const std::filesystem::path& path);
 
 // changes the plugin path to the given path
-void CoreSetPluginPathOverride(std::filesystem::path path);
+void CoreSetPluginPathOverride(const std::filesystem::path& path);
 
 // changes the shared data path to the given path
-void CoreSetSharedDataPathOverride(std::filesystem::path path);
+void CoreSetSharedDataPathOverride(const std::filesystem::path& path);
 
 #endif // DIRECTORIES_HPP

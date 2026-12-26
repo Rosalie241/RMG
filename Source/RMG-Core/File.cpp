@@ -27,7 +27,7 @@
 // Exported Functions
 //
 
-CORE_EXPORT bool CoreReadFile(std::filesystem::path file, std::vector<char>& outBuffer)
+CORE_EXPORT bool CoreReadFile(const std::filesystem::path& file, std::vector<char>& outBuffer)
 {
     std::string   error;
     std::ifstream fileStream;
@@ -62,7 +62,7 @@ CORE_EXPORT bool CoreReadFile(std::filesystem::path file, std::vector<char>& out
     return true;
 }
 
-CORE_EXPORT bool CoreWriteFile(std::filesystem::path file, std::vector<char>& buffer)
+CORE_EXPORT bool CoreWriteFile(const std::filesystem::path& file, const std::vector<char>& buffer)
 {
     std::string   error;
     std::ofstream fileStream;
@@ -87,7 +87,7 @@ CORE_EXPORT bool CoreWriteFile(std::filesystem::path file, std::vector<char>& bu
     return true;
 }
 
-CORE_EXPORT CoreFileTime CoreGetFileTime(std::filesystem::path file)
+CORE_EXPORT CoreFileTime CoreGetFileTime(const std::filesystem::path& file)
 {
 #ifdef _WIN32
     BOOL ret;

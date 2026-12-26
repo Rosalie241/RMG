@@ -29,7 +29,7 @@ static bool l_HasInitNetplay = false;
 // Exported Functions
 //
 
-CORE_EXPORT bool CoreInitNetplay(std::string address, int port, int player)
+CORE_EXPORT bool CoreInitNetplay(const std::string& address, int port, int player)
 {
 #ifdef NETPLAY
     std::string error;

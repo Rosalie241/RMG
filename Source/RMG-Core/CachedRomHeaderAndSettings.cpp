@@ -368,7 +368,7 @@ CORE_EXPORT bool CoreSaveRomHeaderAndSettingsCache(void)
     return true;
 }
 
-CORE_EXPORT bool CoreGetCachedRomHeaderAndSettings(std::filesystem::path file, CoreRomType* type, CoreRomHeader* header, CoreRomSettings* defaultSettings, CoreRomSettings* settings)
+CORE_EXPORT bool CoreGetCachedRomHeaderAndSettings(const std::filesystem::path& file, CoreRomType* type, CoreRomHeader* header, CoreRomSettings* defaultSettings, CoreRomSettings* settings)
 {
     bool ret = false;
     auto iter = get_cache_entry_iter(file);
@@ -447,7 +447,7 @@ CORE_EXPORT bool CoreGetCachedRomHeaderAndSettings(std::filesystem::path file, C
     return true;
 }
 
-CORE_EXPORT bool CoreUpdateCachedRomHeaderAndSettings(std::filesystem::path file, CoreRomType type, CoreRomHeader header, CoreRomSettings defaultSettings, CoreRomSettings settings)
+CORE_EXPORT bool CoreUpdateCachedRomHeaderAndSettings(const std::filesystem::path& file, CoreRomType type, CoreRomHeader header, CoreRomSettings defaultSettings, CoreRomSettings settings)
 {
     l_CacheEntry cachedEntry;
 
@@ -479,7 +479,7 @@ CORE_EXPORT bool CoreUpdateCachedRomHeaderAndSettings(std::filesystem::path file
     return true;
 }
 
-CORE_EXPORT bool CoreUpdateCachedRomHeaderAndSettings(std::filesystem::path file)
+CORE_EXPORT bool CoreUpdateCachedRomHeaderAndSettings(const std::filesystem::path& file)
 {
     CoreRomType type;
     CoreRomHeader header;

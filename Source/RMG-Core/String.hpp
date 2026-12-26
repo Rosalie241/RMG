@@ -16,6 +16,6 @@
 std::string CoreLowerString(std::string str);
 
 // attempts to parse int32_t from string
-bool CoreStringToInt(std::string str, int& num);
+bool CoreStringToInt(const std::string& str, int& num);
 
 #endif // CORE_STRING_HPP

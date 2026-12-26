@@ -476,16 +476,16 @@ bool CoreSettingsUpgrade(void);
 bool CoreSettingsSetupDefaults(void);
 
 // returns whether a section exists
-bool CoreSettingsSectionExists(std::string section);
+bool CoreSettingsSectionExists(const std::string& section);
 
 // reverts section to the one from the settings
-bool CoreSettingsRevertSection(std::string section);
+bool CoreSettingsRevertSection(const std::string& section);
 
 // deletes given section
-bool CoreSettingsDeleteSection(std::string section);
+bool CoreSettingsDeleteSection(const std::string& section);
 
 // returns whether a key in the given section exists
-bool CoreSettingsKeyExists(std::string section, std::string key);
+bool CoreSettingsKeyExists(const std::string& section, const std::string& key);
 
 // sets setting as int value
 bool CoreSettingsSetValue(SettingsID settingId, int value);
@@ -494,38 +494,38 @@ bool CoreSettingsSetValue(SettingsID settingId, bool value);
 // sets setting as float value
 bool CoreSettingsSetValue(SettingsID settingId, float value);
 // sets setting as string value
-bool CoreSettingsSetValue(SettingsID settingId, std::string value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::string& value);
 // sets setting as int list value
-bool CoreSettingsSetValue(SettingsID settingId, std::vector<int> value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::vector<int>& value);
 // sets setting as string list value
-bool CoreSettingsSetValue(SettingsID settingId, std::vector<std::string> value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::vector<std::string>& value);
 
 // sets setting in section as int value
-bool CoreSettingsSetValue(SettingsID settingId, std::string section, int value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::string& section, int value);
 // sets setting in section as bool value
-bool CoreSettingsSetValue(SettingsID settingId, std::string section, bool value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::string& section, bool value);
 // sets setting in section as float value
-bool CoreSettingsSetValue(SettingsID settingId, std::string section, float value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::string& section, float value);
 // sets setting in section as string value
-bool CoreSettingsSetValue(SettingsID settingId, std::string section, std::string value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::string& section, const std::string& value);
 // sets setting in section as int list value
-bool CoreSettingsSetValue(SettingsID settingId, std::string section, std::vector<int> value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::string& section, const std::vector<int>& value);
 // sets setting as section as string list value
-bool CoreSettingsSetValue(SettingsID settingId, std::string section, std::vector<std::string> value);
+bool CoreSettingsSetValue(SettingsID settingId, const std::string& section, const std::vector<std::string>& value);
 
 #ifdef CORE_INTERNAL
 // sets key in section as int value
-bool CoreSettingsSetValue(std::string section, std::string key, int value);
+bool CoreSettingsSetValue(const std::string& section, const std::string& key, int value);
 // sets key in section as bool value
-bool CoreSettingsSetValue(std::string section, std::string key, bool value);
+bool CoreSettingsSetValue(const std::string& section, const std::string& key, bool value);
 // sets key in section as float value
-bool CoreSettingsSetValue(std::string section, std::string key, float value);
+bool CoreSettingsSetValue(const std::string& section, const std::string& key, float value);
 // sets key in section as string value
-bool CoreSettingsSetValue(std::string section, std::string key, std::string value);
+bool CoreSettingsSetValue(const std::string& section, const std::string& key, const std::string& value);
 // sets key in section as int list value
-bool CoreSettingsSetValue(std::string section, std::string key, std::vector<int> value);
+bool CoreSettingsSetValue(const std::string& section, const std::string& key, const std::vector<int>& value);
 // sets key in section as string list value
-bool CoreSettingsSetValue(std::string section, std::string key, std::vector<std::string> value);
+bool CoreSettingsSetValue(const std::string& section, const std::string& key, const std::vector<std::string>& value);
 #endif // CORE_INTERNAL
 
 // retrieves default setting as int
@@ -555,31 +555,31 @@ std::vector<int> CoreSettingsGetIntListValue(SettingsID settingId);
 std::vector<std::string> CoreSettingsGetStringListValue(SettingsID settingId);
 
 // retrieves setting in section as int
-int CoreSettingsGetIntValue(SettingsID settingId, std::string section);
+int CoreSettingsGetIntValue(SettingsID settingId, const std::string& section);
 // retrieves setting in section as bool
-bool CoreSettingsGetBoolValue(SettingsID settingId, std::string section);
+bool CoreSettingsGetBoolValue(SettingsID settingId, const std::string& section);
 // retrieves setting in section as float
-float CoreSettingsGetFloatValue(SettingsID settingId, std::string section);
+float CoreSettingsGetFloatValue(SettingsID settingId, const std::string& section);
 // retrieves setting in section as string
-std::string CoreSettingsGetStringValue(SettingsID settingId, std::string section);
+std::string CoreSettingsGetStringValue(SettingsID settingId, const std::string& section);
 // retrieves setting in section as int list
-std::vector<int> CoreSettingsGetIntListValue(SettingsID settingId, std::string section);
+std::vector<int> CoreSettingsGetIntListValue(SettingsID settingId, const std::string& section);
 // retrieves setting in section as string list
-std::vector<std::string> CoreSettingsGetStringListValue(SettingsID settingId, std::string section);
+std::vector<std::string> CoreSettingsGetStringListValue(SettingsID settingId, const std::string& section);
 
 #ifdef CORE_INTERNAL
 // retrieves key in section as int
-int CoreSettingsGetIntValue(std::string section, std::string key, int defaultValue);
+int CoreSettingsGetIntValue(const std::string& section, const std::string& key, int defaultValue);
 // retrieves key in section as bool
-bool CoreSettingsGetBoolValue(std::string section, std::string key, bool defaultValue);
+bool CoreSettingsGetBoolValue(const std::string& section, const std::string& key, bool defaultValue);
 // retrieves key in section as float
-float CoreSettingsGetFloatValue(std::string section, std::string key, float defaultValue);
+float CoreSettingsGetFloatValue(const std::string& section, const std::string& key, float defaultValue);
 // retrieves key in section as string
-std::string CoreSettingsGetStringValue(std::string section, std::string key);
+std::string CoreSettingsGetStringValue(const std::string& section, const std::string& key);
 // retrieves key in section as int list
-std::vector<int> CoreSettingsGetIntListValue(std::string section, std::string key);
+std::vector<int> CoreSettingsGetIntListValue(const std::string& section, const std::string& key);
 // retrieves key in section as string list
-std::vector<std::string> CoreSettingsGetStringListValue(std::string section, std::string key);
+std::vector<std::string> CoreSettingsGetStringListValue(const std::string& section, const std::string& key);
 #endif // CORE_INTERNAL
 
 #endif // CORE_SETTINGS_HPP

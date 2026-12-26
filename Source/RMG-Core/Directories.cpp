@@ -446,22 +446,22 @@ CORE_EXPORT std::filesystem::path CoreGetScreenshotDirectory(void)
 }
 
 #ifndef PORTABLE_INSTALL
-CORE_EXPORT void CoreSetLibraryPathOverride(std::filesystem::path path)
+CORE_EXPORT void CoreSetLibraryPathOverride(const std::filesystem::path& path)
 {
     l_LibraryPathOverride = path;
 }
 
-CORE_EXPORT void CoreSetCorePathOverride(std::filesystem::path path)
+CORE_EXPORT void CoreSetCorePathOverride(const std::filesystem::path& path)
 {
     l_CorePathOverride = path;
 }
 
-CORE_EXPORT void CoreSetPluginPathOverride(std::filesystem::path path)
+CORE_EXPORT void CoreSetPluginPathOverride(const std::filesystem::path& path)
 {
     l_PluginPathOverride = path;
 }
 
-CORE_EXPORT void CoreSetSharedDataPathOverride(std::filesystem::path path)
+CORE_EXPORT void CoreSetSharedDataPathOverride(const std::filesystem::path& path)
 {
     l_SharedDataPathOverride = path;
 }

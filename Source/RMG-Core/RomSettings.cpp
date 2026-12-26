@@ -94,7 +94,7 @@ CORE_EXPORT bool CoreGetCurrentDefaultRomSettings(CoreRomSettings& settings)
     return true;
 }
 
-CORE_EXPORT bool CoreApplyRomSettings(CoreRomSettings settings)
+CORE_EXPORT bool CoreApplyRomSettings(const CoreRomSettings& settings)
 {
     std::string       error;
     m64p_error        ret;

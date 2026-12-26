@@ -25,7 +25,7 @@
 //
 
 // replaces all occurences of any chars in replace with c inside str
-static void str_replace_chars(std::string& str, const std::string replace, const char c)
+static void str_replace_chars(std::string& str, const std::string& replace, const char c)
 {
     for (size_t i = 0; i < str.size(); i++)
     {
@@ -126,7 +126,7 @@ CORE_EXPORT bool CoreDecreaseSaveStateSlot(void)
     return CoreSetSaveStateSlot(slot - 1);
 }
 
-CORE_EXPORT bool CoreGetSaveStatePath(CoreRomHeader header, CoreRomSettings settings, int slot, std::filesystem::path& path)
+CORE_EXPORT bool CoreGetSaveStatePath(const CoreRomHeader& header, const CoreRomSettings& settings, int slot, std::filesystem::path& path)
 {
     // TODO: this should probably be an API function
     // in mupen64plus-core instead
@@ -238,7 +238,7 @@ CORE_EXPORT bool CoreSaveState(void)
     return ret == M64ERR_SUCCESS;
 }
 
-CORE_EXPORT bool CoreSaveState(std::filesystem::path file, CoreSaveStateType type)
+CORE_EXPORT bool CoreSaveState(const std::filesystem::path& file, CoreSaveStateType type)
 {
     std::string error;
     m64p_error ret;
@@ -280,7 +280,7 @@ CORE_EXPORT bool CoreLoadSaveState(void)
     return ret == M64ERR_SUCCESS;
 }
 
-CORE_EXPORT bool CoreLoadSaveState(std::filesystem::path file)
+CORE_EXPORT bool CoreLoadSaveState(const std::filesystem::path& file)
 {
     std::string error;
     m64p_error ret;

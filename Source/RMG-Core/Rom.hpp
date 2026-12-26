@@ -19,7 +19,7 @@ enum class CoreRomType
 };
 
 // opens the given file as ROM
-bool CoreOpenRom(std::filesystem::path file);
+bool CoreOpenRom(const std::filesystem::path& file);
 
 // returns whether core has a ROM opened
 bool CoreHasRomOpen(void);

@@ -31,7 +31,7 @@ CORE_EXPORT std::string CoreLowerString(std::string str)
     return resultString;
 }
 
-CORE_EXPORT bool CoreStringToInt(std::string str, int& num)
+CORE_EXPORT bool CoreStringToInt(const std::string& str, int& num)
 {
     char* endptr;
     num = static_cast<int>(std::strtol(str.c_str(), &endptr, 10));

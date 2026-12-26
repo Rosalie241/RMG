@@ -17,7 +17,7 @@
 // Exported Functions
 //
 
-CORE_EXPORT CoreLibraryHandle CoreOpenLibrary(std::filesystem::path path)
+CORE_EXPORT CoreLibraryHandle CoreOpenLibrary(const std::filesystem::path& path)
 {
 #ifdef _WIN32
     return LoadLibraryW(path.wstring().c_str());

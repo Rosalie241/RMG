@@ -39,7 +39,7 @@ static std::filesystem::path l_RomPath;
 // Exported Functions
 //
 
-CORE_EXPORT bool CoreOpenRom(std::filesystem::path file)
+CORE_EXPORT bool CoreOpenRom(const std::filesystem::path& file)
 {
     std::string error;
     std::error_code error_code;

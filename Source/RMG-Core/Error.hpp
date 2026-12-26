@@ -15,7 +15,7 @@
 #ifdef CORE_INTERNAL
 
 // sets error message
-void CoreSetError(std::string error);
+void CoreSetError(const std::string& error);
 
 #endif // CORE_INTERNAL
 

@@ -114,7 +114,7 @@ static int zlib_filefunc_testerror(voidpf, voidpf)
 // Exported Functions
 //
 
-CORE_EXPORT bool CoreReadZipFile(std::filesystem::path file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer)
+CORE_EXPORT bool CoreReadZipFile(const std::filesystem::path& file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer)
 {
     std::string  error;
     std::ifstream fileStream;
@@ -252,7 +252,7 @@ CORE_EXPORT bool CoreReadZipFile(std::filesystem::path file, std::filesystem::pa
     return false;
 }
 
-CORE_EXPORT bool CoreRead7zipFile(std::filesystem::path file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer)
+CORE_EXPORT bool CoreRead7zipFile(const std::filesystem::path& file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer)
 {
     std::string  error;
 
@@ -408,7 +408,7 @@ CORE_EXPORT bool CoreRead7zipFile(std::filesystem::path file, std::filesystem::p
     return false;
 }
 
-CORE_EXPORT bool CoreReadArchiveFile(std::filesystem::path file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer)
+CORE_EXPORT bool CoreReadArchiveFile(const std::filesystem::path& file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer)
 {
 	std::string file_extension;
 
@@ -438,7 +438,7 @@ CORE_EXPORT bool CoreReadArchiveFile(std::filesystem::path file, std::filesystem
     return true;
 }
 
-CORE_EXPORT bool CoreUnzip(std::filesystem::path file, std::filesystem::path path)
+CORE_EXPORT bool CoreUnzip(const std::filesystem::path& file, std::filesystem::path path)
 {
     std::string error;
     std::filesystem::path targetPath;

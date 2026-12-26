@@ -13,7 +13,7 @@
 #include <string>
 
 // attempts to initialize netplay
-bool CoreInitNetplay(std::string address, int port, int player);
+bool CoreInitNetplay(const std::string& address, int port, int player);
 
 // returns whether netplay has been initialized
 bool CoreHasInitNetplay(void);

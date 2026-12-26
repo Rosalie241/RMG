@@ -21,7 +21,7 @@ enum class CoreStringEncoding : int
 
 // attempts to convert the string (which uses encoding) to UTF-8,
 // on failure, returns original string
-std::string CoreConvertStringEncoding(std::string str, CoreStringEncoding encoding);
+std::string CoreConvertStringEncoding(const std::string& str, CoreStringEncoding encoding);
 
 #endif // CORE_INTERNAL
 #endif // CORE_CONVERTSTRINGENCODING_HPP

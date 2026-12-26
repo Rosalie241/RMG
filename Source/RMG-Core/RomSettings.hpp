@@ -55,7 +55,7 @@ bool CoreClearCurrentDefaultRomSettings(void);
 bool CoreGetCurrentDefaultRomSettings(CoreRomSettings& settings);
 
 // applies the ROM settings to the currently opened ROM
-bool CoreApplyRomSettings(CoreRomSettings settings);
+bool CoreApplyRomSettings(const CoreRomSettings& settings);
 
 // applies the ROM settings settings if they exist
 bool CoreApplyRomSettingsOverlay(void);

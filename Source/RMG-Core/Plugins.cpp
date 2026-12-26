@@ -302,7 +302,7 @@ static bool apply_plugin_settings(const std::array<std::string, 4>& pluginSettin
     return true;
 }
 
-static bool open_plugin_config(CorePluginType type, void* parent, bool romConfig, std::filesystem::path file)
+static bool open_plugin_config(CorePluginType type, void* parent, bool romConfig, const std::filesystem::path& file)
 {
     std::string error;
     m64p_error ret;

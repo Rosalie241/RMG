@@ -21,7 +21,7 @@ static std::string l_ErrorMessage;
 // Exported Functions
 //
 
-void CoreSetError(std::string error)
+void CoreSetError(const std::string& error)
 {
     l_ErrorMessage = error;
 }

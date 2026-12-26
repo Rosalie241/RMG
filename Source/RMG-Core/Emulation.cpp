@@ -146,7 +146,7 @@ static void apply_pif_rom_settings(void)
 // Exported Functions
 //
 
-CORE_EXPORT bool CoreStartEmulation(std::filesystem::path n64rom, std::filesystem::path n64ddrom, 
+CORE_EXPORT bool CoreStartEmulation(const std::filesystem::path& n64rom, const std::filesystem::path& n64ddrom, 
     std::string address, int port, int player)
 {
     std::string error;

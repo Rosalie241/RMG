@@ -14,15 +14,15 @@
 #include <vector>
 
 // attempts to read the ROM/disk in a zip file into outBuffer
-bool CoreReadZipFile(std::filesystem::path file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer);
+bool CoreReadZipFile(const std::filesystem::path& file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer);
 
 // attempts to read the ROM/disk in a 7zip file into outBuffer
-bool CoreRead7zipFile(std::filesystem::path file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer);
+bool CoreRead7zipFile(const std::filesystem::path& file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer);
 
 // attempts to read the ROM/disk in a supported archive file into outBuffer
-bool CoreReadArchiveFile(std::filesystem::path file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer);
+bool CoreReadArchiveFile(const std::filesystem::path& file, std::filesystem::path& extractedFileName, bool& isDisk, std::vector<char>& outBuffer);
 
 // attempts to unzip the file to path
-bool CoreUnzip(std::filesystem::path file, std::filesystem::path path);
+bool CoreUnzip(const std::filesystem::path& file, std::filesystem::path path);
 
 #endif // CORE_ARCHIVE_HPP

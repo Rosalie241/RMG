@@ -20,7 +20,7 @@
 // Exported Functions
 //
 
-CORE_EXPORT std::string CoreConvertStringEncoding(std::string str, CoreStringEncoding encoding)
+CORE_EXPORT std::string CoreConvertStringEncoding(const std::string& str, CoreStringEncoding encoding)
 {
     std::string error;
     std::string encodingString;
