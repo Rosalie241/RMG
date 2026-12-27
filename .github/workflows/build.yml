@@ -153,6 +153,7 @@ jobs:
             mingw-w64-ucrt-x86_64-minizip
             mingw-w64-ucrt-x86_64-vulkan-headers
             mingw-w64-ucrt-x86_64-zstd
+            mingw-w64-ucrt-x86_64-libatomic
             git
       - name: Prepare Environment
         run: |
