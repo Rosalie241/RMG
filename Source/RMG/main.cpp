@@ -16,6 +16,7 @@
 
 #include <iostream>
 #include <cstdlib>
+#include <filesystem>
 
 #ifdef _WIN32
 #include <Windows.h>
@@ -134,6 +135,19 @@ int main(int argc, char **argv)
     // we'll install a crash handler and
     // write out a minidump there
     SetUnhandledExceptionFilter(exception_handler);
+
+    // If a local opengl32.dll (e.g. Mesa3D) exists next to RMG.exe,
+    // preload it before Qt6 initializes so plugins that don't link
+    // opengl32.dll directly (such as angrylion-plus) share the same GL library.
+    wchar_t exePath[MAX_PATH] = {0};
+    if (GetModuleFileNameW(nullptr, exePath, MAX_PATH) > 0)
+    {
+        std::filesystem::path localOpengl = std::filesystem::path(exePath).parent_path() / L"opengl32.dll";
+        if (std::filesystem::exists(localOpengl))
+        {
+            LoadLibraryW(localOpengl.c_str());
+        }
+    }
 #else
     // on Linux we need to install signal handlers,
     // so we can exit cleanly when the user presses
