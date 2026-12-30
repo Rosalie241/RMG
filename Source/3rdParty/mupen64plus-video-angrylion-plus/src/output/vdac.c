@@ -367,7 +367,11 @@ void vdac_read(struct n64video_frame_buffer* fb, bool alpha)
 
             gl_fbo_delete();
 
-            if (m_fbo_enabled) {
+            glUseProgram(m_program);
+    glBindVertexArray(m_vao);
+    glBindTexture(GL_TEXTURE_2D, m_rawtex);
+
+    if (m_fbo_enabled) {
                 // restore previous FBO
                 gl_fbo_create(m_fbtex_width, m_fbtex_height);
             }
@@ -380,13 +384,14 @@ void vdac_write(struct n64video_frame_buffer* fb)
     bool raw_size_changed = m_rawtex_width != fb->width || m_rawtex_height != fb->height;
     bool fb_size_changed = m_fbtex_width != fb->width || m_fbtex_height != fb->height_out;
 
+    // restore texture binding and unpack row length in case an overlay/OSD modified GL state
+    glBindTexture(GL_TEXTURE_2D, m_rawtex);
+    glPixelStorei(GL_UNPACK_ROW_LENGTH, fb->pitch);
+
     // check if the framebuffer size has changed
     if (raw_size_changed) {
         m_rawtex_width = fb->width;
         m_rawtex_height = fb->height;
-
-        // set pitch for all unpacking operations
-        glPixelStorei(GL_UNPACK_ROW_LENGTH, fb->pitch);
 
         // reallocate texture buffer on GPU
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, m_rawtex_width,
@@ -403,7 +408,11 @@ void vdac_write(struct n64video_frame_buffer* fb)
         m_fbtex_width = fb->width;
         m_fbtex_height = fb->height_out;
 
-        if (m_fbo_enabled) {
+        glUseProgram(m_program);
+    glBindVertexArray(m_vao);
+    glBindTexture(GL_TEXTURE_2D, m_rawtex);
+
+    if (m_fbo_enabled) {
             // rebuild FBO
             gl_fbo_delete();
             gl_fbo_create(m_fbtex_width, m_fbtex_height);
@@ -477,6 +486,10 @@ void vdac_sync(bool valid)
             out_height = win_height;
         }
     }
+
+    glUseProgram(m_program);
+    glBindVertexArray(m_vao);
+    glBindTexture(GL_TEXTURE_2D, m_rawtex);
 
     if (m_fbo_enabled) {
         // framebuffer post-processing
