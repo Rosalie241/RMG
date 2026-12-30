@@ -33,6 +33,7 @@
 #include <QMainWindow>
 #include <QMessageBox>
 #include <QAction>
+#include <QTimer>
 
 #include "ui_MainWindow.h"
 
@@ -61,7 +62,9 @@ class MainWindow : public QMainWindow, private Ui::MainWindow
     Widget::RomBrowserWidget *ui_Widget_RomBrowser = nullptr;
     EventFilter *ui_EventFilter                    = nullptr;
     QLabel *ui_StatusBar_Label                     = nullptr;
+    QLabel *ui_StatusBar_FpsLabel                  = nullptr;
     QLabel *ui_StatusBar_RenderModeLabel           = nullptr;
+    QTimer *ui_FpsTimer                            = nullptr;
 
     QByteArray ui_Geometry;
     bool ui_Geometry_Maximized = false;

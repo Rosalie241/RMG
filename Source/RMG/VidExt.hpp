@@ -15,7 +15,11 @@
 #include <UserInterface/MainWindow.hpp>
 #include <Thread/EmulationThread.hpp>
 
+#include <cstdint>
+
 bool SetupVidExt(Thread::EmulationThread* emuThread, UserInterface::MainWindow* mainWindow, 
     UserInterface::Widget::OGLWidget** oglWidget, UserInterface::Widget::VKWidget** vulkanWidget);
+
+uint32_t VidExtConsumeFrameCount(void);
 
 #endif // RMG_VIDEXT_HPP

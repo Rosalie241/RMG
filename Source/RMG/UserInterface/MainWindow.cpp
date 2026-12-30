@@ -48,6 +48,8 @@
 #include <QMimeData>
 #include <QSettings>
 #include <QStatusBar>
+#include <QTimer>
+#include "VidExt.hpp"
 #include <QMenuBar>
 #include <QString>
 #include <QTimer>
@@ -240,7 +242,15 @@ void MainWindow::initializeUI(bool launchROM)
 
     this->ui_EventFilter = new EventFilter(this);
     this->ui_StatusBar_Label = new QLabel(this);
+    this->ui_StatusBar_FpsLabel = new QLabel(this);
     this->ui_StatusBar_RenderModeLabel = new QLabel(this);
+    this->ui_FpsTimer = new QTimer(this);
+    this->ui_FpsTimer->setInterval(500);
+    connect(this->ui_FpsTimer, &QTimer::timeout, this, [this]()
+    {
+        const uint32_t frames = VidExtConsumeFrameCount();
+        this->ui_StatusBar_FpsLabel->setText(QString("%1 FPS").arg(frames * 2.0, 0, 'f', 1));
+    });
 
     // only start refreshing the ROM browser
     // when RMG isn't launched with a ROM 
@@ -313,6 +323,7 @@ void MainWindow::configureUI(QApplication* app, bool showUI)
     this->toolBar->setVisible(this->ui_ShowToolbar);
     this->statusBar()->setVisible(this->ui_ShowStatusbar);
     this->statusBar()->addPermanentWidget(this->ui_StatusBar_Label, 99);
+    this->statusBar()->addPermanentWidget(this->ui_StatusBar_FpsLabel, 1);
     this->statusBar()->addPermanentWidget(this->ui_StatusBar_RenderModeLabel, 1);
 
     // set toolbar position according to setting
@@ -587,6 +598,11 @@ void MainWindow::updateUI(bool inEmulation, bool isPaused)
                 this->ui_StatusBar_RenderModeLabel->setText("OpenGL");
             }
             this->ui_Widgets->setCurrentWidget(this->ui_Widget_OpenGL->GetWidget());
+            if (!this->ui_FpsTimer->isActive())
+            {
+                VidExtConsumeFrameCount();
+                this->ui_FpsTimer->start();
+            }
         }
         else if (this->ui_VidExtRenderMode == VidExtRenderMode::Vulkan)
         {
@@ -609,6 +625,8 @@ void MainWindow::updateUI(bool inEmulation, bool isPaused)
     {
         this->setWindowTitle(this->ui_WindowTitle);
         this->ui_Widgets->setCurrentWidget(this->ui_Widget_RomBrowser);
+        this->ui_FpsTimer->stop();
+        this->ui_StatusBar_FpsLabel->clear();
         this->ui_StatusBar_RenderModeLabel->clear();
         this->loadGeometry();
     }
