@@ -137,6 +137,7 @@
     </property>
     <addaction name="action_View_Toolbar"/>
     <addaction name="action_View_StatusBar"/>
+    <addaction name="action_View_FpsCounter"/>
     <addaction name="separator"/>
     <addaction name="action_View_GameList"/>
     <addaction name="action_View_GameGrid"/>
@@ -512,6 +513,14 @@
    </property>
    <property name="text">
     <string>&amp;Status Bar</string>
+   </property>
+  </action>
+  <action name="action_View_FpsCounter">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>&amp;FPS Counter</string>
    </property>
   </action>
   <action name="action_View_GameList">

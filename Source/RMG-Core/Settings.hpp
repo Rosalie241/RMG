@@ -35,6 +35,7 @@ enum class SettingsID
     GUI_Toolbar,
     GUI_ToolbarArea,
     GUI_StatusBar,
+    GUI_ShowFps,
     GUI_Theme,
     GUI_IconTheme,
     GUI_CheckForUpdates,

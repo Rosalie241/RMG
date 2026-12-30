@@ -85,6 +85,7 @@ class MainWindow : public QMainWindow, private Ui::MainWindow
     bool ui_ShowMenubar   = false;
     bool ui_ShowToolbar   = false;
     bool ui_ShowStatusbar = false;
+    bool ui_ShowFps       = true;
 
     bool ui_ManuallyPaused = true;
     bool ui_ManuallySavedState  = false;
@@ -214,6 +215,7 @@ class MainWindow : public QMainWindow, private Ui::MainWindow
 
     void on_Action_View_Toolbar(bool checked);
     void on_Action_View_StatusBar(bool checked);
+    void on_Action_View_FpsCounter(bool checked);
     void on_Action_View_GameList(bool checked);
     void on_Action_View_GameGrid(bool checked);
     void on_Action_View_UniformSize(bool checked);
