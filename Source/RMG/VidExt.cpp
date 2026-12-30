@@ -164,14 +164,15 @@ static m64p_error VidExt_SetMode(int Width, int Height, int BitsPerPixel, int Sc
         if (l_SurfaceFormat.majorVersion() == 3 &&
             !l_OsdInitialized)
         {
-            if (!OnScreenDisplayInit())
+            if (OnScreenDisplayInit())
             {
-                CoreAddCallbackMessage(CoreDebugMessageType::Error, "Failed to initialize OSD");
-                return M64ERR_SYSTEM_FAIL;
+                OnScreenDisplayLoadSettings();
+                l_OsdInitialized = true;
             }
-
-            OnScreenDisplayLoadSettings();
-            l_OsdInitialized = true;
+            else
+            {
+                CoreAddCallbackMessage(CoreDebugMessageType::Warning, "Failed to initialize OSD; continuing without on-screen display");
+            }
         }
     }
 
