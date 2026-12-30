@@ -17,6 +17,7 @@
 #include "Netplay.hpp"
 #include "Plugins.hpp"
 #include "Cheats.hpp"
+#include "Callback.hpp"
 #include "Error.hpp"
 #include "File.hpp"
 #include "Rom.hpp"
@@ -241,11 +242,21 @@ CORE_EXPORT bool CoreStartEmulation(const std::filesystem::path& n64rom, const s
     // is successful or if there's no netplay requested
     if (!netplay || netplay_ret)
     {
+        CoreClearErrorMessages();
         m64p_ret = m64p::Core.DoCommand(M64CMD_EXECUTE, 0, nullptr);
         if (m64p_ret != M64ERR_SUCCESS)
         {
             error = "CoreStartEmulation m64p::Core.DoCommand(M64CMD_EXECUTE) Failed: ";
             error += m64p::Core.ErrorMessage(m64p_ret);
+            const auto errorMessages = CoreGetErrorMessages();
+            if (!errorMessages.empty())
+            {
+                error += "\n\nDetails:";
+                for (const auto& msg : errorMessages)
+                {
+                    error += "\n- " + msg;
+                }
+            }
         }
     }
 

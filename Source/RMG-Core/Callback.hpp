@@ -12,6 +12,7 @@
 
 #include <functional>
 #include <string>
+#include <vector>
 
 // internal mupen64plus callbacks
 #ifdef CORE_INTERNAL
@@ -57,5 +58,11 @@ void CoreSetPrintDebugCallback(bool enabled);
 
 // sends message to the debug callback
 void CoreAddCallbackMessage(CoreDebugMessageType type, std::string message);
+
+// clears recorded error messages from debug callbacks
+void CoreClearErrorMessages(void);
+
+// retrieves recorded error messages from debug callbacks
+std::vector<std::string> CoreGetErrorMessages(void);
 
 #endif // CORE_CALLBACK_HPP

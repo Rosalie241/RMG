@@ -233,7 +233,10 @@ EXPORT int CALL RomOpen (void)
     config.gfx.dp_reg = (uint32_t**)&gfx.DPC_START_REG;
 
     n64video_init(&config);
-    vdac_init(&config);
+    if (!vdac_init(&config)) {
+        n64video_close();
+        return 0;
+    }
 
     return 1;
 }

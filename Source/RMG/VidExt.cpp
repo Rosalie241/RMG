@@ -55,13 +55,14 @@ static bool VidExt_OglSetup(void)
 
     if (!(*l_OGLWidget)->GetContext()->isValid())
     {
+        const std::string requestedVersion = std::to_string(l_SurfaceFormat.majorVersion()) + "." + std::to_string(l_SurfaceFormat.minorVersion());
         if (QSurfaceFormat::defaultFormat().renderableType() == QSurfaceFormat::OpenGLES)
         {
-            CoreAddCallbackMessage(CoreDebugMessageType::Error, "Failed to retrieve valid OpenGL ES context");
+            CoreAddCallbackMessage(CoreDebugMessageType::Error, "Failed to retrieve valid OpenGL ES " + requestedVersion + " context (GPU/driver may not support this version)");
         }
         else
         {
-            CoreAddCallbackMessage(CoreDebugMessageType::Error, "Failed to retrieve valid OpenGL context");
+            CoreAddCallbackMessage(CoreDebugMessageType::Error, "Failed to retrieve valid OpenGL " + requestedVersion + " context (GPU/driver may not support OpenGL " + requestedVersion + ")");
         }
         return false;
     }

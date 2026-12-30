@@ -32,7 +32,7 @@ void* IntGetProcAddress(const char *name)
     return (void*)CoreVideo_GL_GetProcAddress(name);
 }
 
-void screen_init(struct n64video_config* config)
+bool screen_init(struct n64video_config* config)
 {
     /* Get the core Video Extension function pointers from the library handle */
     CoreVideo_Init = (ptr_VidExt_Init) DLSYM(CoreLibHandle, "VidExt_Init");
@@ -47,7 +47,10 @@ void screen_init(struct n64video_config* config)
     CoreVideo_GL_GetAttribute = (ptr_VidExt_GL_GetAttribute) DLSYM(CoreLibHandle, "VidExt_GL_GetAttribute");
     CoreVideo_GL_SwapBuffers = (ptr_VidExt_GL_SwapBuffers) DLSYM(CoreLibHandle, "VidExt_GL_SwapBuffers");
 
-    CoreVideo_Init();
+    if (CoreVideo_Init() != M64ERR_SUCCESS) {
+        msg_error("angrylion-plus: VidExt_Init failed");
+        return false;
+    }
     CoreVideo_SetCaption(CORE_NAME);
 
 #ifndef GLES
@@ -62,7 +65,23 @@ void screen_init(struct n64video_config* config)
 
     CoreVideo_GL_SetAttribute(M64P_GL_SWAP_CONTROL, config->vi.vsync);
 
-    CoreVideo_SetVideoMode(win_width, win_height, 0, win_fullscreen ? M64VIDEO_FULLSCREEN : M64VIDEO_WINDOWED, M64VIDEOFLAG_SUPPORT_RESIZING);
+    m64p_error ret = CoreVideo_SetVideoMode(win_width, win_height, 0, win_fullscreen ? M64VIDEO_FULLSCREEN : M64VIDEO_WINDOWED, M64VIDEOFLAG_SUPPORT_RESIZING);
+#ifndef GLES
+    if (ret != M64ERR_SUCCESS) {
+        msg_warning("angrylion-plus: OpenGL 3.3 Core context failed, retrying with OpenGL 3.1 Compatibility");
+        CoreVideo_GL_SetAttribute(M64P_GL_CONTEXT_PROFILE_MASK, M64P_GL_CONTEXT_PROFILE_COMPATIBILITY);
+        CoreVideo_GL_SetAttribute(M64P_GL_CONTEXT_MAJOR_VERSION, 3);
+        CoreVideo_GL_SetAttribute(M64P_GL_CONTEXT_MINOR_VERSION, 1);
+        ret = CoreVideo_SetVideoMode(win_width, win_height, 0, win_fullscreen ? M64VIDEO_FULLSCREEN : M64VIDEO_WINDOWED, M64VIDEOFLAG_SUPPORT_RESIZING);
+    }
+#endif
+    if (ret != M64ERR_SUCCESS) {
+        msg_error("angrylion-plus: Failed to initialize OpenGL video mode (requires OpenGL 3.1+)");
+        CoreVideo_Quit();
+        return false;
+    }
+
+    return true;
 }
 
 void screen_adjust(int32_t width_out, int32_t height_out, int32_t* width, int32_t* height, int32_t* x, int32_t* y)

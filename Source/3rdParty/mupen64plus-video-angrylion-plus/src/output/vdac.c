@@ -14,6 +14,7 @@
 
 #define GLES_SHADER_HEADER "#version 300 es\nprecision lowp float;\n"
 #define GL_SHADER_HEADER "#version 330 core\n"
+#define GL_LEGACY_SHADER_HEADER "#version 140\n"
 
 #define TEX_FORMAT GL_RGBA
 #define TEX_TYPE GL_UNSIGNED_BYTE
@@ -210,21 +211,37 @@ static GLuint gl_shader_link(GLuint vert, GLuint frag)
     return program;
 }
 
-void vdac_init(struct n64video_config* config)
+bool vdac_init(struct n64video_config* config)
 {
-    screen_init(config);
+    if (!screen_init(config)) {
+        return false;
+    }
 
 #ifndef GLES
     // load OpenGL function pointers
-    ogl_LoadFunctions();
+    if (ogl_LoadFunctions() == ogl_LOAD_FAILED ||
+        !glGetString || !glCreateShader || !glGenVertexArrays || !glGenFramebuffers) {
+        msg_error("angrylion-plus: Failed to load required OpenGL functions");
+        screen_close();
+        return false;
+    }
 #endif
 
     const char* gl_version = (const char*)glGetString(GL_VERSION);
+    if (!gl_version) {
+        msg_error("angrylion-plus: glGetString(GL_VERSION) returned NULL (no valid OpenGL context)");
+        screen_close();
+        return false;
+    }
 
 #ifndef GLES
     const int is_gles = strstr(gl_version, "OpenGL ES") != NULL;
+    int gl_major = 0, gl_minor = 0;
+    sscanf(gl_version, "%d.%d", &gl_major, &gl_minor);
+    const int use_gl140 = !is_gles && (gl_major < 3 || (gl_major == 3 && gl_minor < 3));
 #else
     const int is_gles = 1;
+    const int use_gl140 = 0;
 #endif
 
     msg_debug("%s: GL_VERSION='%s'", __FUNCTION__, gl_version);
@@ -232,10 +249,12 @@ void vdac_init(struct n64video_config* config)
     msg_debug("%s: GL_RENDERER='%s'", __FUNCTION__, glGetString(GL_RENDERER));
     msg_debug("%s: GL_SHADING_LANGUAGE_VERSION='%s'", __FUNCTION__, glGetString(GL_SHADING_LANGUAGE_VERSION));
 
+    const char* shader_header = is_gles ? GLES_SHADER_HEADER : (use_gl140 ? GL_LEGACY_SHADER_HEADER : GL_SHADER_HEADER);
+
     // shader sources for drawing a clipped full-screen triangle. the geometry
     // is defined by the vertex ID, so a VBO is not required.
     GLchar vert_shader[256];
-    sprintf(vert_shader, "%s%s", (is_gles ? GLES_SHADER_HEADER : GL_SHADER_HEADER),
+    sprintf(vert_shader, "%s%s", shader_header,
         "out vec2 uv;\n"
         "void main(void) {\n"
         "    uv = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);\n"
@@ -244,13 +263,20 @@ void vdac_init(struct n64video_config* config)
     );
 
     GLchar frag_shader[256];
-    sprintf(frag_shader, "%s%s", (is_gles ? GLES_SHADER_HEADER : GL_SHADER_HEADER),
-        "in vec2 uv;\n"
-        "layout(location = 0) out vec4 color;\n"
-        "uniform sampler2D tex0;\n"
-        "void main(void) {\n"
-        "    color = texture(tex0, uv);\n"
-        "}\n"
+    sprintf(frag_shader, "%s%s", shader_header,
+        use_gl140
+            ? "in vec2 uv;\n"
+              "out vec4 color;\n"
+              "uniform sampler2D tex0;\n"
+              "void main(void) {\n"
+              "    color = texture(tex0, uv);\n"
+              "}\n"
+            : "in vec2 uv;\n"
+              "layout(location = 0) out vec4 color;\n"
+              "uniform sampler2D tex0;\n"
+              "void main(void) {\n"
+              "    color = texture(tex0, uv);\n"
+              "}\n"
     );
 
     // compile and link OpenGL program
@@ -295,6 +321,7 @@ void vdac_init(struct n64video_config* config)
 
     // check if there was an error when using any of the commands above
     gl_check_errors();
+    return true;
 }
 
 void vdac_read(struct n64video_frame_buffer* fb, bool alpha)
