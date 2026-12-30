@@ -34,6 +34,9 @@
            </item>
            <item>
             <widget class="QComboBox" name="screenSizeComboBox">
+             <property name="toolTip">
+              <string>Window resolution used for output.</string>
+             </property>
              <property name="editable">
               <bool>true</bool>
              </property>
@@ -117,6 +120,9 @@
            </item>
            <item>
             <widget class="QComboBox" name="dpCompatComboBox">
+             <property name="toolTip">
+              <string>RDP synchronization accuracy. Fast gives the best performance; Moderate or Slow fixes graphical glitches in demanding games.</string>
+             </property>
              <item>
               <property name="text">
                <string>Fast</string>
@@ -147,6 +153,9 @@
            </item>
            <item>
             <widget class="QComboBox" name="viModeComboBox">
+             <property name="toolTip">
+              <string>VI output filter. Filtered reproduces authentic N64 VI anti-aliasing; Unfiltered skips VI post-processing for sharper pixels and better CPU performance.</string>
+             </property>
              <item>
               <property name="text">
                <string>Filtered</string>
@@ -182,6 +191,9 @@
            </item>
            <item>
             <widget class="QComboBox" name="viInterpolationComboBox">
+             <property name="toolTip">
+              <string>Upscaling filter. Nearest-neighbor is sharp and fast; Bilinear smooths jagged edges with minimal overhead; Hybrid uses an extra framebuffer.</string>
+             </property>
              <item>
               <property name="text">
                <string>Nearest-neighbor</string>
@@ -220,7 +232,11 @@
             </widget>
            </item>
            <item>
-            <widget class="QSpinBox" name="numWorkersSpinBox"/>
+            <widget class="QSpinBox" name="numWorkersSpinBox">
+             <property name="toolTip">
+              <string>Number of worker threads for multithreaded rendering (0 = all logical CPU cores). Leaving 1 core free can reduce audio stuttering on older CPUs.</string>
+             </property>
+            </widget>
            </item>
           </layout>
          </item>
@@ -236,6 +252,9 @@
              </property>
              <item>
               <widget class="QCheckBox" name="viWidescreenCheckBox">
+               <property name="toolTip">
+                <string>Stretch output to anamorphic 16:9 widescreen aspect ratio.</string>
+               </property>
                <property name="text">
                 <string>16:9 widescreen</string>
                </property>
@@ -243,6 +262,9 @@
              </item>
              <item>
               <widget class="QCheckBox" name="busyLoopCheckBox">
+               <property name="toolTip">
+                <string>Keep worker threads spinning while waiting for work. Reduces latency at the cost of higher CPU usage.</string>
+               </property>
                <property name="text">
                 <string>Enable busyloop</string>
                </property>
@@ -250,6 +272,9 @@
              </item>
              <item>
               <widget class="QCheckBox" name="parallelCheckBox">
+               <property name="toolTip">
+                <string>Distribute RDP software rendering across multiple CPU cores for significantly better performance.</string>
+               </property>
                <property name="text">
                 <string>Multithreaded rendering</string>
                </property>
@@ -264,6 +289,9 @@
              </property>
              <item>
               <widget class="QCheckBox" name="viHideOverscanCheckBox">
+               <property name="toolTip">
+                <string>Crop black overscan borders around the image in Filtered mode.</string>
+               </property>
                <property name="text">
                 <string>Hide overscan</string>
                </property>
@@ -271,6 +299,9 @@
              </item>
              <item>
               <widget class="QCheckBox" name="viIntegerScalingCheckBox">
+               <property name="toolTip">
+                <string>Scale pixels by exact whole-number multiples (1x, 2x, 3x...) for uniform pixel sizes.</string>
+               </property>
                <property name="text">
                 <string>Integer pixel scaling</string>
                </property>
@@ -278,6 +309,9 @@
              </item>
              <item>
               <widget class="QCheckBox" name="viVsyncCheckBox">
+               <property name="toolTip">
+                <string>Synchronize frame presentation with display refresh rate to prevent tearing. Disable if experiencing frame-pacing stutters.</string>
+               </property>
                <property name="text">
                 <string>Enable Vsync</string>
                </property>
