@@ -137,6 +137,9 @@ void RomSearcherThread::searchDirectory(QString directory)
         emit this->RomsFound(data, romAmount, romAmount);
     }
 
+    // persist newly discovered ROMs right away so a later plugin crash won't lose the cache
+    CoreSaveRomHeaderAndSettingsCache();
+
     emit this->Finished(this->stop);
 }
 

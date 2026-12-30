@@ -19,11 +19,11 @@
 #ifdef CORE_INTERNAL
 // attempts to read rom header & settings cache
 void CoreReadRomHeaderAndSettingsCache(void);
+#endif // CORE_INTERNAL
 
 // returns whether saving the rom header & settings cache
 // succeeds
 bool CoreSaveRomHeaderAndSettingsCache(void);
-#endif // CORE_INTERNAL
 
 // returns whether retrieving the rom header & settings
 // for given filename succeeds, it also attempts to add
