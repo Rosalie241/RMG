@@ -367,11 +367,7 @@ void vdac_read(struct n64video_frame_buffer* fb, bool alpha)
 
             gl_fbo_delete();
 
-            glUseProgram(m_program);
-    glBindVertexArray(m_vao);
-    glBindTexture(GL_TEXTURE_2D, m_rawtex);
-
-    if (m_fbo_enabled) {
+            if (m_fbo_enabled) {
                 // restore previous FBO
                 gl_fbo_create(m_fbtex_width, m_fbtex_height);
             }
@@ -408,11 +404,7 @@ void vdac_write(struct n64video_frame_buffer* fb)
         m_fbtex_width = fb->width;
         m_fbtex_height = fb->height_out;
 
-        glUseProgram(m_program);
-    glBindVertexArray(m_vao);
-    glBindTexture(GL_TEXTURE_2D, m_rawtex);
-
-    if (m_fbo_enabled) {
+        if (m_fbo_enabled) {
             // rebuild FBO
             gl_fbo_delete();
             gl_fbo_create(m_fbtex_width, m_fbtex_height);
